@@ -1,151 +1,33 @@
-# Research Project Template
+# Public Employment and Talent Misallocation: Evidence from Turkey's KPSS Exam System
 
-A folder structure for empirical economics research projects, designed for AI-assisted workflows with Claude Code, Codex, and Gemini CLI.
+## Overview
 
-## Quick Start
+This project investigates whether Turkey's centralized civil service entrance exam (KPSS) distorts the allocation of talent between public and private sectors and generates queue unemployment among university graduates.
 
-### Option A: CLI
+Turkey's KPSS system requires nearly all public sector hiring to go through a single national exam. Over 1.5 million candidates take KPSS per cycle, and many graduates spend years in full-time exam preparation rather than entering private employment. This project examines the labor market consequences of this institutional design.
 
-```bash
-# 1. Create your project from this template
-gh repo create my-project --template tasdemir-lab/research-template-bare --private --clone
-cd my-project
+## Research Question
 
-# 2. Run the setup script (creates private workspace directories)
-bash setup_project.sh
+Does KPSS-based public hiring:
+1. Pull high-ability workers away from more productive private-sector employment?
+2. Create "queue unemployment" as graduates wait for public appointments?
+3. Reduce aggregate productivity through investment in exam-specific (non-transferable) human capital?
 
-# 3. Install the tlab plugin (agentic research workflows)
-claude plugin install tlab@tlab-research --scope project
+## Identification
 
-# 4. Initialize R environment
-Rscript -e 'renv::init()'
+The project exploits natural experiments in Turkey's exam system:
+- **2022 KPSS fraud annulment** (entire exam cycle voided)
+- **2024 KPSS-to-AGS reform** (teachers moved to a separate selection system)
 
-# 5. Fill in project details
-# Edit CLAUDE.md — replace [BRACKETED PLACEHOLDERS]
-# Edit README.md — replace this section with your project description
-```
+## Status
 
-### Option B: GitHub Web Interface
+Early stage -- literature review and identification strategy development.
 
-1. Go to the [template repository](https://github.com/tasdemir-lab/research-template-bare)
-2. Click **"Use this template"** → **"Create a new repository"**
-3. Name your repository, set it to **Private**, and click **Create**
-4. Clone your new repository locally and follow steps 2–5 above
+## Author
 
-## What You Get
+Murat Tasdemir, Istanbul Medeniyet University
 
-### From This Template (scaffolding)
-- Folder structure: `code/`, `data/`, `paper/`, `output/`, `assets/`
-- `.gitignore` configured for research projects
-- `CLAUDE.md` with AI agent instructions
-- Helper R functions and pipeline orchestrator
-- Setup script for private workspace
+## Structure
 
-### From the [tlab Plugin](https://github.com/tasdemir-lab/tlab-research) (agentic workflow)
-- 7 skills: commit, compile-latex, proofread, validate-bib, data-analysis, context-status, deep-audit
-- 2 specialist agents: proofreader, verifier
-- 5 project rules (synced automatically)
-- File protection and rule sync hooks
-
-## Folder Structure
-
-```
-project-name/
-│
-├── README.md                         # This file
-├── CLAUDE.md                         # AI agent instructions (single source of truth)
-├── AGENTS.md                         # Codex wrapper → reads CLAUDE.md
-├── GEMINI.md                         # Gemini wrapper → reads CLAUDE.md
-├── master.bib                        # Master bibliography (shared)
-├── .claude/                          # Claude Code config
-├── .gitignore
-│
-│ ── REPRODUCIBLE PIPELINE (tracked) ──────────────────
-│
-├── code/
-│   ├── 00_download_data.R            # Data acquisition (optional)
-│   ├── 01_clean.R                    # raw -> interim
-│   ├── 02_build_sample.R             # interim -> final
-│   ├── 03_descriptives.R              # Summary statistics
-│   ├── 04_main_analysis.R             # Core estimation
-│   ├── 05_robustness.R                # Sensitivity checks
-│   ├── helpers/                      # Utility functions
-│   │   ├── _load_all.R               # Source all helpers at once
-│   │   ├── data_helpers.R
-│   │   ├── figure_helpers.R
-│   │   └── table_helpers.R
-│   ├── explorations/                 # Experimental analyses
-│   └── run_all.R                     # Pipeline orchestrator
-│
-├── data/
-│   ├── raw/                          # Original data (untracked, except docs)
-│   ├── interim/                      # Intermediate steps (untracked)
-│   └── final/                        # Analysis-ready (untracked)
-│
-├── output/
-│   ├── figures/                      # Publication-ready plots (gitignored)
-│   ├── tables/                       # LaTeX tables (gitignored)
-│   └── logs/                         # Build logs (gitignored)
-│
-├── assets/                           # External binaries (tracked)
-│
-├── paper/
-│   ├── manuscript.qmd                # Main paper (default: Quarto PDF via xelatex)
-│   │                                 #   or manuscript.tex for pure XeLaTeX
-│   └── slides/                       # Presentations (default: Beamer; alt: Quarto Reveal.js)
-│
-│ ── RESEARCH KNOWLEDGE (tracked) ─────────────────
-│
-├── lab_notes/                        # Durable research knowledge
-│   ├── facts.md                      # AI-maintained empirical facts
-│   ├── active-questions.md           # Open research questions
-│   ├── decisions/                    # Research Decision Records
-│   ├── insights/                     # Ideas and hypotheses
-│   └── discussions/                  # Research discussion notes
-│
-│ ── EPHEMERAL (created by setup_project.sh, gitignored) ─
-│
-├── _lab/                             # Session workspace
-│   ├── logs/                         # AI session progress logs
-│   ├── plans/                        # Saved plans (plan-first workflow)
-│   ├── evaluations/                  # AI quality reports
-│   └── progress.md                   # Running log
-│
-├── _lit/                             # Reference materials
-│   ├── papers/                       # PDFs of key papers
-│   ├── books/                        # Book chapters
-│   ├── misc/                         # Other docs (policy reports, handouts, etc.)
-│   ├── slides/                       # Other people's presentations
-│   └── notes/                        # Reading notes per paper
-│
-├── _trash/                           # Hook-managed recycle bin (date-bucketed)
-├── tmp/                              # Scratch space
-│
-│ ── DEPENDENCY LOCKS (tracked) ───────────────────
-│
-├── renv.lock                         # R dependencies
-├── .Rprofile                         # renv activation
-├── pyproject.toml                    # Python deps (if needed)
-└── uv.lock                           # Python lock (if needed)
-```
-
-## Design Principles
-
-**Three-zone architecture.** The project separates the *reproducible pipeline* (code, data, output, paper — tracked), *research knowledge* (lab_notes/ — facts, decisions, questions — tracked), and *ephemeral workspace* (_lab/ — logs, plans, evaluations — gitignored). The `_` prefix marks private folders.
-
-**Plugin-based workflow.** Agentic components (skills, agents, rules, hooks) live in the [tlab plugin](https://github.com/tasdemir-lab/tlab-research), not in the project repo. Update agentic tools independently with `claude plugin update`.
-
-**Exploration is first-class.** Experimental analyses live in `code/explorations/` with semantic names. Only promoted analyses write to `output/`.
-
-## Updating
-
-```bash
-# Update agentic workflow (skills, rules, agents, hooks)
-claude plugin update tlab@tlab-research
-```
-
-Template scaffolding rarely changes. If needed, manually sync from this repo.
-
-## Origin
-
-This template was developed through structured discussions between Claude (Opus 4.6), OpenAI Codex, and Murat Tasdemir (Istanbul Medeniyet University). It is optimized for AI-assisted empirical economics workflows.
+See [CLAUDE.md](CLAUDE.md) for project conventions and AI agent instructions.
+Built from [research-template-bare](https://github.com/tasdemir-lab/research-template-bare) with the [tlab plugin](https://github.com/tasdemir-lab/tlab-research).

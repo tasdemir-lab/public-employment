@@ -4,9 +4,44 @@ Guidance for AI agents working in this repository.
 This file is the **shared instruction source** for all AI agents (Claude Code, Codex, Gemini).
 `AGENTS.md` and `GEMINI.md` are thin wrappers that point here.
 
-**Project:** [PROJECT NAME]
-**Authors:** [AUTHORS]
-**Status:** [Early stage / Data collection / Analysis / Writing / Revision]
+**Project:** Public Employment and Talent Misallocation: Evidence from Turkey's KPSS Exam System
+**Authors:** Murat Taşdemir
+**Status:** Early stage
+
+## Research Question
+
+Does Turkey's centralized civil service exam (KPSS) distort the allocation of talent between public and private sectors, and does it generate queue unemployment among university graduates?
+
+### Core Mechanisms
+1. **Talent misallocation:** KPSS incentivizes high-ability individuals to invest in exam-specific human capital (zero private-sector productivity) rather than sector-relevant skills
+2. **Queue unemployment:** Graduates delay private-sector entry to prepare for KPSS, creating a "waiting" pool outside the labor force
+3. **Private sector talent drain:** The public-sector wage premium (job security, benefits, pensions) combined with KPSS rationing pulls talent away from more productive private-sector employment
+
+### Theoretical Framework
+- Occupational choice models: Banerjee & Newman (1993), Ghatak & Morelli (2001)
+- Queue unemployment: Harris & Todaro (1970) applied to educated workers
+- Talent misallocation: Hsieh, Hurst, Jones & Klenow (2019)
+- Public sector personnel economics: Finan, Olken & Pande (2017)
+
+### Identification Strategies (ranked by credibility)
+1. **2022 KPSS fraud annulment** — entire exam voided, forcing a cohort out of the queue (DiD)
+2. **2024 KPSS-to-AGS reform for teachers** — structural break affecting only teaching track (DiD with natural control)
+3. **RD on KPSS score cutoffs** — just-above vs just-below candidates for specific appointments
+4. **Cross-provincial variation** in public-sector dependency as driver of KPSS preparation intensity
+5. **Structural estimation** — Roy model calibrated to Turkey (complement, not substitute, for reduced-form)
+
+### Key Competitor
+- Parro & Torres (2024) — structural model for MENA; Turkey not in sample. Our contribution must be empirical with credible identification.
+
+### Target Journals
+- Primary: JDE, EDCC, Labour Economics
+- Secondary: World Development, Journal of Human Resources
+
+### Data Sources
+- TUIK Household Labour Force Survey (HIA) — microdata since 2000
+- OSYM KPSS aggregate statistics (individual-level requires special access)
+- Income and Living Conditions Survey (SILC Turkey)
+- SGK administrative records (formal employment transitions — requires collaboration)
 
 ## Plugin Setup
 
